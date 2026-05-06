@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Solicitud de Materiales – Txgauet S.A.</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap');
+
+  :root {
+    --amarillo: #F5B800;
+    --azul: #1A3A5C;
+    --azul-claro: #2563A8;
+    --gris-fondo: #F2F4F7;
+    --gris-borde: #D1D9E0;
+    --blanco: #ffffff;
+    --rojo: #D9261C;
+    --verde: #1A8A4A;
+    --texto: #1C2B3A;
+    --texto-suave: #5A6A7A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--gris-fondo);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--azul);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  }
+  .header-banda {
+    background: var(--amarillo);
+    height: 6px;
+  }
+  .header-content {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+  }
+  .logo-circle {
+    width: 46px;
+    height: 46px;
+    background: var(--amarillo);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--azul);
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .header-text h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--blanco);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  .header-text p {
+    font-size: 11px;
+    color: var(--amarillo);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* AVISO */
+  .aviso {
+    background: #FFF8E1;
+    border-left: 4px solid var(--amarillo);
+    margin: 16px 16px 0;
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    color: #5A4A00;
+    line-height: 1.4;
+  }
+  .aviso strong { color: #3A2E00; }
+
+  /* STEPS */
+  .steps {
+    display: flex;
+    gap: 0;
+    margin: 16px 16px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--gris-borde);
+  }
+  .step {
+    flex: 1;
+    text-align: center;
+    padding: 10px 6px;
+    background: var(--blanco);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-right: 1px solid var(--gris-borde);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .step:last-child { border-right: none; }
+  .step.active {
+    background: var(--azul);
+    color: var(--blanco);
+  }
+  .step.done {
+    background: var(--verde);
+    color: var(--blanco);
+  }
+  .step-num {
+    display: block;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  /* SECCIONES */
+  .seccion {
+    display: none;
+    padding: 16px;
+    animation: fadeIn 0.3s ease;
+  }
+  .seccion.visible { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* CARD */
+  .card {
+    background: var(--blanco);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+    border: 1px solid var(--gris-borde);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--texto-suave);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gris-borde);
+  }
+
+  /* INPUTS */
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 6px;
+  }
+  label .req { color: var(--rojo); margin-left: 3px; }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--gris-borde);
+    border-radius: 8px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    color: var(--texto);
+    background: var(--blanco);
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--azul-claro);
+    box-shadow: 0 0 0 3px rgba(37,99,168,0.12);
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235A6A7A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+
+  /* MATERIAL ROW */
+  .mat-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gris-fondo);
+  }
+  .mat-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .mat-row:first-child { padding-top: 0; }
+  .mat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+    line-height: 1.3;
+  }
+  .mat-code {
+    font-size: 11px;
+    color: var(--texto-suave);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+  .counter {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    border: 1.5px solid var(--gris-borde);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .counter button {
+    width: 38px;
+    height: 38px;
+    border: none;
+    background: var(--gris-fondo);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--azul);
+    cursor: pointer;
+    line-height: 1;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .counter button:active { background: var(--gris-borde); }
+  .counter input {
+    width: 46px;
+    text-align: center;
+    border: none;
+    border-radius: 0;
+    border-left: 1.5px solid var(--gris-borde);
+    border-right: 1.5px solid var(--gris-borde);
+    font-size: 16px;
+    font-weight: 700;
+    padding: 8px 4px;
+    color: var(--texto);
+    height: 38px;
+  }
+  .counter input:focus { box-shadow: none; border-color: var(--gris-borde); }
+
+  /* MATERIAL CON VARIANTE */
+  .mat-variante {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gris-fondo);
+  }
+  .mat-variante:last-child { border-bottom: none; padding-bottom: 0; }
+  .mat-variante:first-child { padding-top: 0; }
+  .mat-variante .mat-label { margin-bottom: 8px; }
+  .variante-fila {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    margin-top: 6px;
+  }
+  .variante-select {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  /* OTROS MATERIALES */
+  .otro-item {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--gris-fondo);
+  }
+  .otro-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .otro-item:first-child { padding-top: 0; }
+  .otro-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 8px;
+  }
+  .otro-code { font-size: 11px; color: var(--texto-suave); font-weight: 400; }
+  .otro-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+  }
+  .tipo-toggle {
+    display: flex;
+    gap: 6px;
+  }
+  .tipo-btn {
+    flex: 1;
+    padding: 8px 6px;
+    border: 1.5px solid var(--gris-borde);
+    border-radius: 6px;
+    background: var(--blanco);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .tipo-btn.active-resg {
+    background: #EBF3FF;
+    border-color: var(--azul-claro);
+    color: var(--azul-claro);
+  }
+  .tipo-btn.active-scios {
+    background: #E8F7EF;
+    border-color: var(--verde);
+    color: var(--verde);
+  }
+  .tipo-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  /* BOTONES NAV */
+  .nav-btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 0 16px 24px;
+  }
+  .btn {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-prev {
+    background: var(--blanco);
+    border: 2px solid var(--gris-borde);
+    color: var(--texto-suave);
+  }
+  .btn-next {
+    background: var(--azul);
+    color: var(--blanco);
+    box-shadow: 0 4px 14px rgba(26,58,92,0.3);
+  }
+  .btn-next:active { transform: scale(0.98); }
+  .btn-enviar {
+    background: var(--verde);
+    color: var(--blanco);
+    box-shadow: 0 4px 14px rgba(26,138,74,0.35);
+  }
+
+  /* RESUMEN */
+  .resumen-header {
+    background: var(--azul);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+    color: var(--blanco);
+  }
+  .resumen-header h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .resumen-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .meta-item { font-size: 13px; }
+  .meta-item .meta-label { color: rgba(255,255,255,0.6); font-size: 11px; font-weight: 600; text-transform: uppercase; }
+  .meta-item .meta-val { color: var(--blanco); font-weight: 600; }
+
+  .resumen-lista { }
+  .resumen-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--gris-fondo);
+    font-size: 14px;
+  }
+  .resumen-item:last-child { border-bottom: none; }
+  .resumen-item-nombre { font-weight: 600; color: var(--texto); flex: 1; }
+  .resumen-item-cant {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--azul);
+    min-width: 36px;
+    text-align: right;
+  }
+  .resumen-item-tipo {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: 700;
+    margin-left: 8px;
+    text-transform: uppercase;
+  }
+  .tipo-resg { background: #EBF3FF; color: var(--azul-claro); }
+  .tipo-scios { background: #E8F7EF; color: var(--verde); }
+
+  .vacio-msg {
+    text-align: center;
+    padding: 20px;
+    color: var(--texto-suave);
+    font-size: 14px;
+  }
+
+  /* ÉXITO */
+  .exito-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    padding: 40px 24px;
+    text-align: center;
+  }
+  .exito-screen.visible { display: flex; }
+  .exito-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--verde);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin-bottom: 20px;
+    animation: pop 0.4s cubic-bezier(0.17,0.89,0.32,1.28);
+  }
+  @keyframes pop {
+    from { transform: scale(0); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+  .exito-screen h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--texto);
+    text-transform: uppercase;
+  }
+  .exito-screen p {
+    color: var(--texto-suave);
+    font-size: 14px;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+  .btn-nuevo {
+    margin-top: 28px;
+    background: var(--azul);
+    color: var(--blanco);
+    padding: 14px 32px;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* WHATSAPP BTN */
+  .btn-wsp {
+    background: #25D366;
+    color: var(--blanco);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px;
+    border-radius: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    box-shadow: 0 4px 14px rgba(37,211,102,0.35);
+  }
+
+  .seccion-titulo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--azul);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+  }
+
+  .badge-cantidad {
+    display: inline-block;
+    background: var(--amarillo);
+    color: var(--azul);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 10px;
+    margin-left: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  /* Observaciones */
+  textarea { resize: vertical; min-height: 80px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-banda"></div>
+  <div class="header-content">
+    <div class="logo-circle">TX<br>GAUET</div>
+    <div class="header-text">
+      <h1>Solicitud de Materiales</h1>
+      <p>SP-F-02 · R01 · V02</p>
+    </div>
+  </div>
+</div>
+
+<div class="aviso">
+  ⏰ <strong>Realizá tu pedido antes de las 15:00 hs.</strong> Los pedidos posteriores se preparan al día siguiente.
+</div>
+
+<div class="steps">
+  <div class="step active" id="step1"><span class="step-num">1</span>Datos</div>
+  <div class="step" id="step2"><span class="step-num">2</span>Materiales</div>
+  <div class="step" id="step3"><span class="step-num">3</span>Otros</div>
+  <div class="step" id="step4"><span class="step-num">4</span>Resumen</div>
+</div>
+
+<!-- ========== PASO 1: DATOS ========== -->
+<div class="seccion visible" id="sec1">
+  <div class="seccion-titulo">Datos del solicitante</div>
+  <div class="card">
+    <div class="field">
+      <label>Apellido y Nombre <span class="req">*</span></label>
+      <input type="text" id="nombre" placeholder="Ej: García, Juan" autocomplete="name">
+    </div>
+    <div class="field">
+      <label>DNI <span class="req">*</span></label>
+      <input type="text" id="dni" placeholder="Ej: 30123456" inputmode="numeric">
+    </div>
+    <div class="field">
+      <label>Equipo / Cuadrilla <span class="req">*</span></label>
+      <input type="text" id="equipo" placeholder="Ej: Equipo 3 - Norte">
+    </div>
+    <div class="field">
+      <label>Fecha <span class="req">*</span></label>
+      <input type="text" id="fecha" readonly>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PASO 2: MATERIALES PRINCIPALES ========== -->
+<div class="seccion" id="sec2">
+  <div class="seccion-titulo">Materiales</div>
+
+  <!-- Simples -->
+  <div class="card">
+    <div class="card-title">Materiales simples</div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">INTEGRAL Ø25mm</div>
+        <div class="mat-code">Cód. 405020</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_integral',-1)">−</button><input type="number" id="m_integral" value="0" min="0"><button onclick="cambiar('m_integral',1)">+</button></div>
+    </div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">GRIPPER Ø3/4mm</div>
+        <div class="mat-code">Cód. 447500</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_gripper',-1)">−</button><input type="number" id="m_gripper" value="0" min="0"><button onclick="cambiar('m_gripper',1)">+</button></div>
+    </div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">CAPUCHÓN DE CORTE</div>
+        <div class="mat-code">Cód. 111111</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_capuchon',-1)">−</button><input type="number" id="m_capuchon" value="0" min="0"><button onclick="cambiar('m_capuchon',1)">+</button></div>
+    </div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">TAPA HEX Ø3/4mm</div>
+        <div class="mat-code">Cód. 402770</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_tapa_hex',-1)">−</button><input type="number" id="m_tapa_hex" value="0" min="0"><button onclick="cambiar('m_tapa_hex',1)">+</button></div>
+    </div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">MALLA x ROLLO 100M</div>
+        <div class="mat-code">Cód. 433924</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_malla',-1)">−</button><input type="number" id="m_malla" value="0" min="0"><button onclick="cambiar('m_malla',1)">+</button></div>
+    </div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">CUPLA EF Ø25mm</div>
+        <div class="mat-code">Cód. 432700</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_cupla',-1)">−</button><input type="number" id="m_cupla" value="0" min="0"><button onclick="cambiar('m_cupla',1)">+</button></div>
+    </div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">TEFLÓN</div>
+        <div class="mat-code">Cód. 473021</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_teflon',-1)">−</button><input type="number" id="m_teflon" value="0" min="0"><button onclick="cambiar('m_teflon',1)">+</button></div>
+    </div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">REVESTIMIENTO</div>
+        <div class="mat-code">Cód. 449200</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_revest',-1)">−</button><input type="number" id="m_revest" value="0" min="0"><button onclick="cambiar('m_revest',1)">+</button></div>
+    </div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">BOLSA</div>
+        <div class="mat-code">Cód. 000001</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_bolsa',-1)">−</button><input type="number" id="m_bolsa" value="0" min="0"><button onclick="cambiar('m_bolsa',1)">+</button></div>
+    </div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">VÁLVULA ESF. Ø3/4mm</div>
+        <div class="mat-code">Cód. 405140</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_valv_esf',-1)">−</button><input type="number" id="m_valv_esf" value="0" min="0"><button onclick="cambiar('m_valv_esf',1)">+</button></div>
+    </div>
+
+    <div class="mat-row">
+      <div>
+        <div class="mat-label">VÁLVULA DE RETENCIÓN</div>
+        <div class="mat-code">Cód. 405573</div>
+      </div>
+      <div class="counter"><button onclick="cambiar('m_valv_ret',-1)">−</button><input type="number" id="m_valv_ret" value="0" min="0"><button onclick="cambiar('m_valv_ret',1)">+</button></div>
+    </div>
+  </div>
+
+  <!-- Con variante: VÁLVULAS por diámetro -->
+  <div class="card">
+    <div class="card-title">VÁLVULAS por diámetro</div>
+
+    <div class="mat-variante">
+      <div class="mat-label">VÁLV. — elegí diámetro y cantidad</div>
+      <div class="variante-fila">
+        <select id="s_valv_diam" class="variante-select">
+          <option value="">— Seleccioná diámetro —</option>
+          <option value="Ø50 (433390)">Ø50 · Cód. 433390</option>
+          <option value="Ø63 (433400)">Ø63 · Cód. 433400</option>
+          <option value="Ø90 (433410)">Ø90 · Cód. 433410</option>
+          <option value="Ø125 (433420)">Ø125 · Cód. 433420</option>
+        </select>
+        <div class="counter"><button onclick="cambiar('m_valv_d',-1)">−</button><input type="number" id="m_valv_d" value="0" min="0"><button onclick="cambiar('m_valv_d',1)">+</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Con variante: TEE WILLIAMSON -->
+  <div class="card">
+    <div class="card-title">TEE TIPO WILLIAMSON</div>
+
+    <div class="mat-variante">
+      <div class="mat-label">TEE — elegí medida y cantidad</div>
+      <div class="variante-fila">
+        <select id="s_tee_med" class="variante-select">
+          <option value="">— Seleccioná medida —</option>
+          <option value='1 1/4" (448240)'>1 1/4" · Cód. 448240</option>
+          <option value='1 1/2" (448250)'>1 1/2" · Cód. 448250</option>
+          <option value='2" (448260)'>2" · Cód. 448260</option>
+        </select>
+        <div class="counter"><button onclick="cambiar('m_tee',-1)">−</button><input type="number" id="m_tee" value="0" min="0"><button onclick="cambiar('m_tee',1)">+</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== PASO 3: OTROS MATERIALES ========== -->
+<div class="seccion" id="sec3">
+  <div class="seccion-titulo">Otros materiales</div>
+  <p style="font-size:13px; color:var(--texto-suave); margin-bottom:14px;">Indicá si es para <strong>Resguardo</strong> o <strong>Servicios</strong> y la cantidad.</p>
+
+  <div class="card">
+    <div class="card-title">Otros materiales</div>
+
+    <!-- PIPETA -->
+    <div class="otro-item">
+      <div class="otro-label">PIPETA Ø3/4mm <span class="otro-code">· Cód. 447510</span></div>
+      <div class="tipo-row">
+        <button class="tipo-btn" id="t_pipeta_resg" onclick="setTipo('pipeta','resg')">RESG.</button>
+        <button class="tipo-btn" id="t_pipeta_scios" onclick="setTipo('pipeta','scios')">SCIOS.</button>
+      </div>
+      <div class="otro-row">
+        <div style="font-size:13px; color:var(--texto-suave);">Cantidad:</div>
+        <div class="counter"><button onclick="cambiar('o_pipeta',-1)">−</button><input type="number" id="o_pipeta" value="0" min="0"><button onclick="cambiar('o_pipeta',1)">+</button></div>
+      </div>
+    </div>
+
+    <!-- DISCO DE CORTE -->
+    <div class="otro-item">
+      <div class="otro-label">DISCO DE CORTE <span class="otro-code">· Cód. 100008</span></div>
+      <div class="tipo-row">
+        <button class="tipo-btn" id="t_disco_resg" onclick="setTipo('disco','resg')">RESG.</button>
+        <button class="tipo-btn" id="t_disco_scios" onclick="setTipo('disco','scios')">SCIOS.</button>
+      </div>
+      <div class="otro-row">
+        <div style="font-size:13px; color:var(--texto-suave);">Cantidad:</div>
+        <div class="counter"><button onclick="cambiar('o_disco',-1)">−</button><input type="number" id="o_disco" value="0" min="0"><button onclick="cambiar('o_disco',1)">+</button></div>
+      </div>
+    </div>
+
+    <!-- TAPÓN 3 PUNTAS -->
+    <div class="otro-item">
+      <div class="otro-label">TAPÓN DE 3 PUNTAS <span class="otro-code">· Cód. 405300</span></div>
+      <div class="tipo-row">
+        <button class="tipo-btn" id="t_tapon_resg" onclick="setTipo('tapon','resg')">RESG.</button>
+        <button class="tipo-btn" id="t_tapon_scios" onclick="setTipo('tapon','scios')">SCIOS.</button>
+      </div>
+      <div class="otro-row">
+        <div style="font-size:13px; color:var(--texto-suave);">Cantidad:</div>
+        <div class="counter"><button onclick="cambiar('o_tapon',-1)">−</button><input type="number" id="o_tapon" value="0" min="0"><button onclick="cambiar('o_tapon',1)">+</button></div>
+      </div>
+    </div>
+
+    <!-- CODO -->
+    <div class="otro-item">
+      <div class="otro-label">CODO</div>
+      <div class="tipo-row">
+        <button class="tipo-btn" id="t_codo_resg" onclick="setTipo('codo','resg')">RESG.</button>
+        <button class="tipo-btn" id="t_codo_scios" onclick="setTipo('codo','scios')">SCIOS.</button>
+      </div>
+      <div class="otro-row">
+        <div style="font-size:13px; color:var(--texto-suave);">Cantidad:</div>
+        <div class="counter"><button onclick="cambiar('o_codo',-1)">−</button><input type="number" id="o_codo" value="0" min="0"><button onclick="cambiar('o_codo',1)">+</button></div>
+      </div>
+    </div>
+
+    <!-- CASQUETE -->
+    <div class="otro-item">
+      <div class="otro-label">CASQUETE</div>
+      <div class="tipo-row">
+        <button class="tipo-btn" id="t_casquete_resg" onclick="setTipo('casquete','resg')">RESG.</button>
+        <button class="tipo-btn" id="t_casquete_scios" onclick="setTipo('casquete','scios')">SCIOS.</button>
+      </div>
+      <div class="otro-row">
+        <div style="font-size:13px; color:var(--texto-suave);">Cantidad:</div>
+        <div class="counter"><button onclick="cambiar('o_casquete',-1)">−</button><input type="number" id="o_casquete" value="0" min="0"><button onclick="cambiar('o_casquete',1)">+</button></div>
+      </div>
+    </div>
+
+    <!-- TRANSICIÓN -->
+    <div class="otro-item">
+      <div class="otro-label">TRANSICIÓN</div>
+      <div class="tipo-row">
+        <button class="tipo-btn" id="t_trans_resg" onclick="setTipo('trans','resg')">RESG.</button>
+        <button class="tipo-btn" id="t_trans_scios" onclick="setTipo('trans','scios')">SCIOS.</button>
+      </div>
+      <div class="otro-row">
+        <div style="font-size:13px; color:var(--texto-suave);">Cantidad:</div>
+        <div class="counter"><button onclick="cambiar('o_trans',-1)">−</button><input type="number" id="o_trans" value="0" min="0"><button onclick="cambiar('o_trans',1)">+</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Observaciones</div>
+    <textarea id="obs" placeholder="Alguna aclaración adicional sobre el pedido..."></textarea>
+  </div>
+</div>
+
+<!-- ========== PASO 4: RESUMEN ========== -->
+<div class="seccion" id="sec4">
+  <div class="seccion-titulo">Revisá tu pedido</div>
+  <div class="resumen-header">
+    <h2>Solicitud de Materiales</h2>
+    <div class="resumen-meta">
+      <div class="meta-item">
+        <div class="meta-label">Solicitante</div>
+        <div class="meta-val" id="r_nombre">—</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">DNI</div>
+        <div class="meta-val" id="r_dni">—</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Equipo</div>
+        <div class="meta-val" id="r_equipo">—</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Fecha</div>
+        <div class="meta-val" id="r_fecha">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="card-materiales-resumen">
+    <div class="card-title">Materiales solicitados</div>
+    <div id="lista-resumen"></div>
+  </div>
+
+  <div class="card" id="card-obs-resumen" style="display:none">
+    <div class="card-title">Observaciones</div>
+    <div id="r_obs" style="font-size:14px; color:var(--texto); line-height:1.5;"></div>
+  </div>
+</div>
+
+<!-- PANTALLA ÉXITO -->
+<div class="exito-screen" id="exitoScreen">
+  <div class="exito-icon">✓</div>
+  <h2>¡Pedido enviado!</h2>
+  <p>Tu solicitud fue enviada correctamente.<br>El equipo de depósito la va a procesar.</p>
+  <button class="btn-nuevo" onclick="nuevoFormulario()">Nuevo pedido</button>
+</div>
+
+<!-- NAVEGACIÓN -->
+<div class="nav-btns" id="navBtns">
+  <button class="btn btn-prev" id="btnPrev" onclick="irPaso(-1)" style="display:none">← Atrás</button>
+  <button class="btn btn-next" id="btnNext" onclick="irPaso(1)">Siguiente →</button>
+</div>
+
+<script>
+  // Estado
+  const tipos = {};
+  let pasoActual = 1;
+  const totalPasos = 4;
+
+  // Fecha automática
+  const hoy = new Date();
+  const dd = String(hoy.getDate()).padStart(2,'0');
+  const mm = String(hoy.getMonth()+1).padStart(2,'0');
+  const yyyy = hoy.getFullYear();
+  document.getElementById('fecha').value = `${dd}/${mm}/${yyyy}`;
+
+  // Contador
+  function cambiar(id, delta) {
+    const el = document.getElementById(id);
+    const v = parseInt(el.value) || 0;
+    el.value = Math.max(0, v + delta);
+  }
+
+  // Tipo RESG/SCIOS
+  function setTipo(mat, tipo) {
+    tipos[mat] = tipo;
+    const resgBtn = document.getElementById(`t_${mat}_resg`);
+    const sciosBtn = document.getElementById(`t_${mat}_scios`);
+    resgBtn.className = 'tipo-btn' + (tipo === 'resg' ? ' active-resg' : '');
+    sciosBtn.className = 'tipo-btn' + (tipo === 'scios' ? ' active-scios' : '');
+  }
+
+  // Steps visual
+  function updateSteps() {
+    for (let i = 1; i <= totalPasos; i++) {
+      const el = document.getElementById(`step${i}`);
+      el.className = 'step';
+      if (i < pasoActual) el.classList.add('done');
+      else if (i === pasoActual) el.classList.add('active');
+    }
+  }
+
+  // Navegar
+  function irPaso(delta) {
+    if (delta > 0 && !validarPaso()) return;
+
+    if (delta > 0 && pasoActual === totalPasos - 1) {
+      construirResumen();
+    }
+
+    pasoActual = Math.max(1, Math.min(totalPasos, pasoActual + delta));
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('visible'));
+    document.getElementById(`sec${pasoActual}`).classList.add('visible');
+    updateSteps();
+
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+
+    btnPrev.style.display = pasoActual > 1 ? 'block' : 'none';
+
+    if (pasoActual === totalPasos) {
+      btnNext.textContent = '✓ Confirmar y enviar';
+      btnNext.className = 'btn btn-enviar';
+      btnNext.onclick = enviar;
+    } else {
+      btnNext.textContent = 'Siguiente →';
+      btnNext.className = 'btn btn-next';
+      btnNext.onclick = () => irPaso(1);
+    }
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // Validar
+  function validarPaso() {
+    if (pasoActual === 1) {
+      const nombre = document.getElementById('nombre').value.trim();
+      const dni = document.getElementById('dni').value.trim();
+      const equipo = document.getElementById('equipo').value.trim();
+      if (!nombre || !dni || !equipo) {
+        alert('Por favor completá todos los campos obligatorios (Nombre, DNI y Equipo).');
+        return false;
+      }
+    }
+    return true;
+  }
+
+  // Construir resumen
+  function construirResumen() {
+    document.getElementById('r_nombre').textContent = document.getElementById('nombre').value.trim();
+    document.getElementById('r_dni').textContent = document.getElementById('dni').value.trim();
+    document.getElementById('r_equipo').textContent = document.getElementById('equipo').value.trim();
+    document.getElementById('r_fecha').textContent = document.getElementById('fecha').value;
+
+    const materiales = [
+      { id:'m_integral',  nombre:'INTEGRAL Ø25mm',       cod:'405020' },
+      { id:'m_gripper',   nombre:'GRIPPER Ø3/4mm',       cod:'447500' },
+      { id:'m_capuchon',  nombre:'CAPUCHÓN DE CORTE',     cod:'111111' },
+      { id:'m_tapa_hex',  nombre:'TAPA HEX Ø3/4mm',      cod:'402770' },
+      { id:'m_malla',     nombre:'MALLA x ROLLO 100M',   cod:'433924' },
+      { id:'m_cupla',     nombre:'CUPLA EF Ø25mm',       cod:'432700' },
+      { id:'m_teflon',    nombre:'TEFLÓN',                cod:'473021' },
+      { id:'m_revest',    nombre:'REVESTIMIENTO',         cod:'449200' },
+      { id:'m_bolsa',     nombre:'BOLSA',                 cod:'000001' },
+      { id:'m_valv_esf',  nombre:'VÁLVULA ESF. Ø3/4mm',  cod:'405140' },
+      { id:'m_valv_ret',  nombre:'VÁLVULA DE RETENCIÓN',  cod:'405573' },
+    ];
+
+    const valvDiam = document.getElementById('s_valv_diam').value;
+    const valvCant = parseInt(document.getElementById('m_valv_d').value) || 0;
+    const teeMed = document.getElementById('s_tee_med').value;
+    const teeCant = parseInt(document.getElementById('m_tee').value) || 0;
+
+    const otros = [
+      { id:'o_pipeta',   nombre:'PIPETA Ø3/4mm',     mat:'pipeta'   },
+      { id:'o_disco',    nombre:'DISCO DE CORTE',     mat:'disco'    },
+      { id:'o_tapon',    nombre:'TAPÓN DE 3 PUNTAS',  mat:'tapon'    },
+      { id:'o_codo',     nombre:'CODO',               mat:'codo'     },
+      { id:'o_casquete', nombre:'CASQUETE',            mat:'casquete' },
+      { id:'o_trans',    nombre:'TRANSICIÓN',          mat:'trans'    },
+    ];
+
+    let html = '';
+    let hayAlgo = false;
+
+    materiales.forEach(m => {
+      const cant = parseInt(document.getElementById(m.id).value) || 0;
+      if (cant > 0) {
+        hayAlgo = true;
+        html += `<div class="resumen-item"><span class="resumen-item-nombre">${m.nombre}<br><small style="color:var(--texto-suave);font-weight:400">Cód. ${m.cod}</small></span><span class="resumen-item-cant">${cant}</span></div>`;
+      }
+    });
+
+    if (valvDiam && valvCant > 0) {
+      hayAlgo = true;
+      html += `<div class="resumen-item"><span class="resumen-item-nombre">VÁLV. ${valvDiam}</span><span class="resumen-item-cant">${valvCant}</span></div>`;
+    }
+
+    if (teeMed && teeCant > 0) {
+      hayAlgo = true;
+      html += `<div class="resumen-item"><span class="resumen-item-nombre">TEE WILLIAMSON ${teeMed}</span><span class="resumen-item-cant">${teeCant}</span></div>`;
+    }
+
+    otros.forEach(o => {
+      const cant = parseInt(document.getElementById(o.id).value) || 0;
+      if (cant > 0) {
+        hayAlgo = true;
+        const tipo = tipos[o.mat] || '';
+        const tipoBadge = tipo ? `<span class="resumen-item-tipo ${tipo === 'resg' ? 'tipo-resg' : 'tipo-scios'}">${tipo === 'resg' ? 'RESG.' : 'SCIOS.'}</span>` : '';
+        html += `<div class="resumen-item"><span class="resumen-item-nombre">${o.nombre}${tipoBadge}</span><span class="resumen-item-cant">${cant}</span></div>`;
+      }
+    });
+
+    if (!hayAlgo) {
+      html = '<div class="vacio-msg">⚠️ No seleccionaste ningún material.<br>Volvé atrás y cargá las cantidades.</div>';
+    }
+
+    document.getElementById('lista-resumen').innerHTML = html;
+
+    const obs = document.getElementById('obs').value.trim();
+    if (obs) {
+      document.getElementById('card-obs-resumen').style.display = 'block';
+      document.getElementById('r_obs').textContent = obs;
+    } else {
+      document.getElementById('card-obs-resumen').style.display = 'none';
+    }
+  }
+
+  // Armar texto del pedido
+  function armarTexto() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const dni = document.getElementById('dni').value.trim();
+    const equipo = document.getElementById('equipo').value.trim();
+    const fecha = document.getElementById('fecha').value;
+
+    let txt = `*SOLICITUD DE MATERIALES – Txgauet S.A.*\n`;
+    txt += `━━━━━━━━━━━━━━━━━━━━\n`;
+    txt += `👤 ${nombre} (DNI: ${dni})\n`;
+    txt += `🚧 Equipo: ${equipo}\n`;
+    txt += `📅 Fecha: ${fecha}\n`;
+    txt += `━━━━━━━━━━━━━━━━━━━━\n`;
+    txt += `*MATERIALES:*\n`;
+
+    const materiales = [
+      { id:'m_integral',  nombre:'INTEGRAL Ø25mm' },
+      { id:'m_gripper',   nombre:'GRIPPER Ø3/4mm' },
+      { id:'m_capuchon',  nombre:'CAPUCHÓN DE CORTE' },
+      { id:'m_tapa_hex',  nombre:'TAPA HEX Ø3/4mm' },
+      { id:'m_malla',     nombre:'MALLA x ROLLO 100M' },
+      { id:'m_cupla',     nombre:'CUPLA EF Ø25mm' },
+      { id:'m_teflon',    nombre:'TEFLÓN' },
+      { id:'m_revest',    nombre:'REVESTIMIENTO' },
+      { id:'m_bolsa',     nombre:'BOLSA' },
+      { id:'m_valv_esf',  nombre:'VÁLVULA ESF. Ø3/4mm' },
+      { id:'m_valv_ret',  nombre:'VÁLVULA DE RETENCIÓN' },
+    ];
+
+    let hayAlgo = false;
+    materiales.forEach(m => {
+      const cant = parseInt(document.getElementById(m.id).value) || 0;
+      if (cant > 0) { hayAlgo = true; txt += `• ${m.nombre}: *${cant}*\n`; }
+    });
+
+    const valvDiam = document.getElementById('s_valv_diam').value;
+    const valvCant = parseInt(document.getElementById('m_valv_d').value) || 0;
+    if (valvDiam && valvCant > 0) { hayAlgo = true; txt += `• VÁLV. ${valvDiam}: *${valvCant}*\n`; }
+
+    const teeMed = document.getElementById('s_tee_med').value;
+    const teeCant = parseInt(document.getElementById('m_tee').value) || 0;
+    if (teeMed && teeCant > 0) { hayAlgo = true; txt += `• TEE WILLIAMSON ${teeMed}: *${teeCant}*\n`; }
+
+    const otros = [
+      { id:'o_pipeta',   nombre:'PIPETA Ø3/4mm',    mat:'pipeta'   },
+      { id:'o_disco',    nombre:'DISCO DE CORTE',    mat:'disco'    },
+      { id:'o_tapon',    nombre:'TAPÓN DE 3 PUNTAS', mat:'tapon'    },
+      { id:'o_codo',     nombre:'CODO',              mat:'codo'     },
+      { id:'o_casquete', nombre:'CASQUETE',           mat:'casquete' },
+      { id:'o_trans',    nombre:'TRANSICIÓN',         mat:'trans'    },
+    ];
+    otros.forEach(o => {
+      const cant = parseInt(document.getElementById(o.id).value) || 0;
+      if (cant > 0) {
+        const tipo = tipos[o.mat] ? ` [${tipos[o.mat].toUpperCase()}]` : '';
+        hayAlgo = true;
+        txt += `• ${o.nombre}${tipo}: *${cant}*\n`;
+      }
+    });
+
+    if (!hayAlgo) txt += '(sin materiales cargados)\n';
+
+    const obs = document.getElementById('obs').value.trim();
+    if (obs) txt += `━━━━━━━━━━━━━━━━━━━━\n📝 ${obs}\n`;
+
+    return txt;
+  }
+
+  // Enviar por WhatsApp
+  function enviar() {
+    const txt = armarTexto();
+    // Podés cambiar el número acá 👇 (sin + ni espacios)
+    const numero = ''; // Ej: '5491112345678'
+    const url = numero
+      ? `https://wa.me/${numero}?text=${encodeURIComponent(txt)}`
+      : `https://wa.me/?text=${encodeURIComponent(txt)}`;
+    window.open(url, '_blank');
+
+    document.querySelectorAll('.seccion').forEach(s => s.classList.remove('visible'));
+    document.getElementById('navBtns').style.display = 'none';
+    document.getElementById('exitoScreen').classList.add('visible');
+  }
+
+  // Nuevo formulario
+  function nuevoFormulario() {
+    location.reload();
+  }
+
+  updateSteps();
+</script>
+</body>
+</html>
